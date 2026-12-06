@@ -10,17 +10,17 @@ ros: ROS 1 Noetic
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/demo.launch, docker/run_demo.sh, docker/run_kiss_icp.sh, docker/fetch_hilti.sh, docker/filter_bag.sh, docker/Dockerfile.fastlio, docker/fastlio/ (hilti_hesai.yaml, run_fastlio.sh, odom_to_tum.py, livox_ros_driver msg stub)
 base_image: ros:noetic-perception-focal
-gpu_required: no
+gpu_required: "no"
 data: downloaded Hilti-Oxford 2022 exp14_basement_2 rosbag (6.3 GB, HuggingFace mirror, no account) + exp14_basement_2_imu.txt ground truth (78 KB)
 demo: DMSA-SLAM processes the exp14 Basement bag offline (LiDAR+IMU), writes Poses.txt/PointCloud.pcd, evo APE vs ground truth, prints [demo] RESULT
 run_command: docker build -t osrr/davidskdds__dmsa_lidar_slam:demo . && docker/fetch_hilti.sh /path/data && docker run --rm --name osrr_dmsa -e ROS_DOMAIN_ID=222 -v /path/data:/data osrr/davidskdds__dmsa_lidar_slam:demo
 result: success
-result_detail: Hilti exp14 Basement: 735 poses, APE rmse 0.064 m / max 0.179 m (paper 0.068/0.158); baselines on same data: FAST-LIO2 0.133/0.242 (blind 0.5; diverges 5.75 m with blind 2), KISS-ICP fails 9.18 m (paper: FAST-LIO2 0.200/0.369, KISS-ICP fails)
+result_detail: "Hilti exp14 Basement: 735 poses, APE rmse 0.064 m / max 0.179 m (paper 0.068/0.158); baselines on same data: FAST-LIO2 0.133/0.242 (blind 0.5; diverges 5.75 m with blind 2), KISS-ICP fails 9.18 m (paper: FAST-LIO2 0.200/0.369, KISS-ICP fails)"
 fixes: Eigen 3.4.0 installed over focal's 3.3.7 (README requirement); headless launch without RViz and kill after "Processing ... finished" since the node spins forever; pinned rosbags==0.9.19 (newer removed rosbags.serde.serdes needed by evo 1.26) and python-dateutil>=2.8.2 for pandas 2; FAST-LIO2 built with a message-only livox_ros_driver stub
 image_size: 4.57 GB (demo), 5.07 GB (fastlio baseline layer)
 build_minutes: 17 (first build, network-starved pip downloads; cached rebuild ~4; FAST-LIO layer ~3)
 work_minutes: 45
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
