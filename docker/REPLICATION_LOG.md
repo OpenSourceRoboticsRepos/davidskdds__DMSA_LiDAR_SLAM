@@ -110,7 +110,8 @@ gave 315 s and 735 poses as well.
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/ICRA/2024/repos/davidskdds__DMSA_LiDAR_SLAM
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/davidskdds__DMSA_LiDAR_SLAM.git
+cd davidskdds__DMSA_LiDAR_SLAM
 docker build --progress=plain -t osrr/davidskdds__dmsa_lidar_slam:demo .
 docker/fetch_hilti.sh /path/data exp14_basement_2          # 6.3 GB bag + GT
 docker run --rm --name osrr_dmsa -e ROS_DOMAIN_ID=222 -v /path/data:/data osrr/davidskdds__dmsa_lidar_slam:demo
