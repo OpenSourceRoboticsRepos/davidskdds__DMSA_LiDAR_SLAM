@@ -50,3 +50,10 @@ docker build --progress=plain -t osrr/davidskdds__dmsa_lidar_slam:demo .
 docker/fetch_hilti.sh /path/data exp14_basement_2
 docker run --rm --name osrr_dmsa -e ROS_DOMAIN_ID=222 -v /path/data:/data osrr/davidskdds__dmsa_lidar_slam:demo
 ```
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/davidskdds__dmsa_lidar_slam:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/davidskdds__dmsa_lidar_slam:demo osrr/davidskdds__dmsa_lidar_slam:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
